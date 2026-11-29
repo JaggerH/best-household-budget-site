@@ -1,6 +1,7 @@
-/* Hearth Ledger — warm paper, deep green, one serif for display, system sans for figures.
-   No webfonts, no frameworks: everything is in this file. Layout is a single column
-   up to 1080px, with two-column card grids on wide screens and one column on phones. */
+/* Hearth Ledger — warm paper, deep green, one serif for display, system sans for
+   figures. No webfonts, no frameworks: everything is in this file. The page is a
+   single column up to 1080px, with two-column card grids on wide screens and one
+   column on phones. A print sheet hides the chrome so the month prints cleanly. */
 
 :root {
   --paper: #faf6ef;
@@ -10,7 +11,9 @@
   --line: #e8dfcd;
   --green: #2e6b4f;
   --green-dark: #1f4d3a;
+  --green-mid: #57a773;
   --green-soft: #e3efe7;
+  --gold: #f2c94c;
   --red: #c0392b;
   --amber: #b7791f;
   --radius: 14px;
@@ -36,7 +39,7 @@ a { color: var(--green); }
 .over, .bad { color: var(--red); }
 .good { color: var(--green); }
 
-/* header + nav */
+/* ---- header and navigation ---- */
 header {
   background: var(--green-dark);
   color: #f3efe4;
@@ -47,7 +50,7 @@ header {
   align-items: baseline;
 }
 .brand { font-family: Georgia, serif; font-size: 1.35rem; color: #fff; text-decoration: none; }
-.brand b { color: #f2c94c; font-weight: normal; }
+.brand b { color: var(--gold); font-weight: normal; }
 header .tagline { color: #c9d8cb; font-size: 0.9rem; }
 nav { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-left: auto; }
 nav a {
@@ -58,7 +61,7 @@ nav a {
   font-size: 0.95rem;
 }
 nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
-nav a.active { background: #f2c94c; color: var(--green-dark); font-weight: 600; }
+nav a.active { background: var(--gold); color: var(--green-dark); font-weight: 600; }
 
 main { max-width: 1080px; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; }
 footer {
@@ -69,7 +72,7 @@ footer {
   padding: 1.4rem 1rem 2rem;
 }
 
-/* hero */
+/* ---- hero and month picker ---- */
 .hero {
   display: flex;
   flex-wrap: wrap;
@@ -82,7 +85,7 @@ footer {
 .lede { color: var(--muted); max-width: 56ch; font-size: 1.05rem; }
 .month-picker { font-weight: 600; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; }
 
-/* stat cards */
+/* ---- stat cards ---- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-bottom: 1.2rem; }
 .stat {
   background: var(--card);
@@ -94,8 +97,9 @@ footer {
 .stat span { display: block; color: var(--muted); font-size: 0.85rem; }
 .stat strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
 .stat small { display: block; color: var(--muted); font-size: 0.82rem; }
+.stat small .good, .stat small .bad { font-weight: 600; }
 
-/* cards + grids */
+/* ---- cards and grids ---- */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
 .card {
   background: var(--card);
@@ -107,7 +111,7 @@ footer {
 }
 .grid-2 .card { margin-bottom: 0; }
 
-/* donut */
+/* ---- donut chart ---- */
 .donut-wrap { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .donut { width: 190px; height: 190px; flex: none; }
 .donut-total { font-size: 1.35rem; font-weight: 700; fill: var(--ink); }
@@ -115,9 +119,10 @@ footer {
 .legend { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 180px; }
 .legend li { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.18rem 0; border-bottom: 1px dashed var(--line); }
 .legend li b { margin-left: auto; }
+.legend-line { margin: 0.5rem 0 0; }
 .dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; flex: none; }
 
-/* tables + bars */
+/* ---- tables and bars ---- */
 .plan-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .plan-table th, .plan-table td { padding: 0.45rem 0.35rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
 .plan-table th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -126,7 +131,7 @@ footer {
 .bar span { display: block; height: 100%; border-radius: 999px; background: var(--green); }
 .bar-cell .bar { width: 100%; }
 
-/* lists */
+/* ---- lists ---- */
 .tx-list, .goal-mini, .insights { list-style: none; margin: 0; padding: 0; }
 .tx-list li, .goal-mini li { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.45rem 0; border-bottom: 1px dashed var(--line); }
 .tx-list .tx-note { flex: 1; }
@@ -136,13 +141,13 @@ footer {
 .insights li { padding: 0.35rem 0 0.35rem 1.3rem; position: relative; }
 .insights li::before { content: "→"; position: absolute; left: 0; color: var(--green); }
 
-/* goals */
+/* ---- goals ---- */
 .goal-bar { background: #efe8d8; border-radius: 999px; height: 14px; overflow: hidden; margin: 0.6rem 0; }
-.goal-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--green), #57a773); }
+.goal-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--green-mid)); }
 .goal-numbers { font-size: 1.05rem; }
 .badge { background: var(--green-soft); color: var(--green-dark); border-radius: 999px; padding: 0.1em 0.6em; font-size: 0.8rem; font-family: inherit; }
 
-/* forms + buttons */
+/* ---- forms and buttons ---- */
 .form { display: grid; gap: 0.8rem; }
 .form label { display: grid; gap: 0.25rem; font-weight: 600; font-size: 0.92rem; }
 .inline-form { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; align-items: end; }
@@ -175,9 +180,10 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
 .btn:hover { background: var(--green-dark); }
 .btn.ghost { background: transparent; color: var(--green); }
 .btn.small { padding: 0.35rem 0.8rem; font-size: 0.92rem; }
+.btn:disabled { opacity: 0.45; cursor: default; }
 .link-btn { background: none; border: none; color: var(--red); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
 
-/* plan page */
+/* ---- plan page ---- */
 .income-line { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; font-weight: 700; font-size: 1.05rem; margin-bottom: 1rem; }
 .totals { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0 0.4rem; }
 .totals div span { display: block; color: var(--muted); font-size: 0.85rem; }
@@ -186,16 +192,52 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
 .rule-row { display: grid; grid-template-columns: 5.5em 1fr 6.5em; gap: 0.8rem; align-items: center; }
 .rule-row b { text-align: right; font-variant-numeric: tabular-nums; }
 
-/* phones */
+/* ---- what-if calculator ---- */
+.whatif-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0.6rem 0; }
+.whatif-controls label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.92rem; }
+.whatif-big { font-size: 1.2rem; margin: 0.6rem 0 0.4rem; }
+.whatif-big b { color: var(--green); }
+
+/* ---- budget health ---- */
+.health-wrap { display: flex; gap: 1.2rem; align-items: flex-start; flex-wrap: wrap; }
+.ring { width: 130px; height: 130px; flex: none; }
+.ring-score { font-size: 1.7rem; font-weight: 700; fill: var(--ink); }
+.ring-label { font-size: 0.72rem; fill: var(--muted); }
+.health-verdict { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.7rem; }
+.health-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.health-parts li { display: grid; grid-template-columns: 9.5em 1fr 3.2em; gap: 0.6rem; align-items: center; font-size: 0.92rem; }
+.health-parts li small { grid-column: 1 / -1; }
+.health-parts b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---- pace ---- */
+.pace-big { font-size: 1.35rem; font-weight: 700; font-family: Georgia, serif; margin-bottom: 0.4rem; }
+
+/* ---- trends charts ---- */
+.bars-chart { width: 100%; height: auto; display: block; }
+.chart-label { font-size: 0.85rem; fill: var(--muted); }
+.chart-value { font-size: 0.85rem; font-weight: 700; fill: var(--ink); }
+.chart-note { font-size: 0.78rem; fill: var(--amber); }
+
+/* ---- phones ---- */
 @media (max-width: 760px) {
   h1 { font-size: 1.6rem; }
   .stats { grid-template-columns: 1fr 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
   .inline-form { grid-template-columns: 1fr; }
+  .whatif-controls { grid-template-columns: 1fr; }
   header { gap: 0.3rem 0.8rem; }
   nav { margin-left: 0; }
   .donut { width: 160px; height: 160px; }
   .donut-wrap { flex-direction: column; align-items: flex-start; }
   .legend { width: 100%; }
   .plan-table { font-size: 0.88rem; }
+  .health-parts li { grid-template-columns: 8em 1fr 3em; }
+}
+
+/* ---- print: the month on paper ---- */
+@media print {
+  body { background: #fff; }
+  header, footer, nav, .btn, .btn-row, form, .no-print { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .card, .stat { box-shadow: none; break-inside: avoid; }
 }

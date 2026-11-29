@@ -1,10 +1,9 @@
-// Hearth Ledger — the sample household behind the demo.
+// Hearth Ledger — the demo household the site opens with.
 //
-// Everything on the site starts from this file: one fictional family, three months
-// of real-looking spending, and three savings goals. Nothing here is anyone's real
-// money. When you edit anything on the site, your changes are saved in your own
-// browser (localStorage) and this file stays untouched — "Reset demo data" on the
-// Guide page brings the originals back.
+// One fictional family, three months of ordinary spending, three savings goals.
+// None of this is anyone's real money. Everything you change on the site is kept
+// in your own browser (localStorage); this file is never rewritten, and "Reset
+// demo data" on the Guide page puts these exact numbers back.
 
 export const HOUSEHOLD = {
   name: 'The Alvarez household',
@@ -19,26 +18,26 @@ export const MONTHS = [
   { id: '2026-11', label: 'November 2026' },
 ];
 
-// The monthly plan: what the household means to spend in each category, and what
-// kind of spending it is. Needs keep the house running, wants make life good,
-// savings is paying future-us first. The plan should add up to the take-home pay.
+// What the household means to spend each month, per category. "Needs" keep the
+// house running, "wants" make life good, "savings" is money paid to future-us
+// first. The whole plan adds up to the take-home pay, $5,400.
 export const DEFAULT_INCOME = 5400;
 
 export const CATEGORIES = [
-  { id: 'housing',    name: 'Housing',        kind: 'needs',   color: '#6d5bd0', plan: 1650 },
-  { id: 'groceries',  name: 'Groceries',      kind: 'needs',   color: '#2f9e6e', plan: 720 },
-  { id: 'utilities',  name: 'Utilities',      kind: 'needs',   color: '#e8a13c', plan: 260 },
-  { id: 'transport',  name: 'Transport',      kind: 'needs',   color: '#3a86d6', plan: 320 },
-  { id: 'childcare',  name: 'Childcare',      kind: 'needs',   color: '#e2607f', plan: 600 },
-  { id: 'health',     name: 'Health',         kind: 'needs',   color: '#4db6ac', plan: 150 },
-  { id: 'dining',     name: 'Dining out',     kind: 'wants',   color: '#d95f43', plan: 240 },
-  { id: 'fun',        name: 'Fun & treats',   kind: 'wants',   color: '#b07fd4', plan: 180 },
-  { id: 'home',       name: 'Clothes & home', kind: 'wants',   color: '#8d6e63', plan: 120 },
-  { id: 'savings',    name: 'Savings',        kind: 'savings', color: '#43a047', plan: 1160 },
+  { id: 'housing',   name: 'Housing',        kind: 'needs',   color: '#6d5bd0', plan: 1650 },
+  { id: 'groceries', name: 'Groceries',      kind: 'needs',   color: '#2f9e6e', plan: 720 },
+  { id: 'utilities', name: 'Utilities',      kind: 'needs',   color: '#e8a13c', plan: 260 },
+  { id: 'transport', name: 'Transport',      kind: 'needs',   color: '#3a86d6', plan: 320 },
+  { id: 'childcare', name: 'Childcare',      kind: 'needs',   color: '#e2607f', plan: 600 },
+  { id: 'health',    name: 'Health',         kind: 'needs',   color: '#4db6ac', plan: 150 },
+  { id: 'dining',    name: 'Dining out',     kind: 'wants',   color: '#d95f43', plan: 240 },
+  { id: 'fun',       name: 'Fun & treats',   kind: 'wants',   color: '#b07fd4', plan: 180 },
+  { id: 'home',      name: 'Clothes & home', kind: 'wants',   color: '#8d6e63', plan: 120 },
+  { id: 'savings',   name: 'Savings',        kind: 'savings', color: '#43a047', plan: 1160 },
 ];
 
-// Every transaction is { month, day, category, amount, note }. Amounts are what was
-// actually spent; savings rows are money moved to the goals, not money spent.
+// One row per thing bought or paid for: { month, day, category, amount, note }.
+// A "savings" row is money moved into the goals, not money spent.
 export const TRANSACTIONS = [
   // ---- November 2026 ----
   { month: '2026-11', day: 1,  category: 'housing',   amount: 1650.00, note: 'Rent — Maple Court flat' },
@@ -99,7 +98,7 @@ export const TRANSACTIONS = [
   { month: '2026-09', day: 30, category: 'savings',   amount: 1160.00, note: 'Moved to savings goals' },
 ];
 
-// Savings goals: what the household is putting money aside for.
+// What the household is putting money aside for.
 export const GOALS = [
   { id: 'emergency', name: 'Emergency fund', target: 10000, saved: 6400, note: 'Six months of essentials, for the month nobody plans for.' },
   { id: 'holiday',   name: 'Summer holiday', target: 2400,  saved: 950,  note: 'A week by the sea — train tickets, a cottage, ice creams.' },
